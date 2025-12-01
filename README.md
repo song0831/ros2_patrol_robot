@@ -73,7 +73,7 @@
 
 ## 📦 功能包说明
 
-### 🚁 1. autopartol_robot
+### 🚁 1. autopatrol_robot
 
 > 自动巡逻机器人核心功能包
 
@@ -101,15 +101,15 @@
 
 **🚀 启动方式：**
 ```bash
-ros2 launch autopartol_robot partol_launch.py
+ros2 launch autopatrol_robot partol_launch.py
 ```
 
-**⚙️ 配置文件：** `config/partol_config.yaml`
+**⚙️ 配置文件：** `autopatrol_robot/config/partol_config.yaml`
 - `initial_point`: 机器人初始位置 [x, y, yaw]
 - `target_points`: 巡逻目标点列表 [x1, y1, yaw1, x2, y2, yaw2, ...]
 - `image_save_path`: 图像保存路径
 
-### 📡 2. autopatol_interfaces
+### 📡 2. autopatrol_interfaces
 
 > 自定义接口定义包
 
@@ -124,7 +124,7 @@ bool result      # 播报是否成功
 
 ---
 
-### 🤖 3. fishbot_description
+### 🤖 3. robot_description
 
 > 机器人模型描述与仿真环境
 
@@ -140,8 +140,8 @@ bool result      # 播报是否成功
 
 | Launch 文件 | 功能说明 | 启动命令 |
 |------------|----------|----------|
-| `display_robot.launch.py` | 在 RViz2 中可视化机器人模型 | `ros2 launch fishbot_description display_robot.launch.py` |
-| `gazebo_sim_launch.py` | 启动 Gazebo 仿真环境 | `ros2 launch fishbot_description gazebo_sim_launch.py` |
+| `display_robot.launch.py` | 在 RViz2 中可视化机器人模型 | `ros2 launch robot_description display_robot.launch.py` |
+| `gazebo_sim_launch.py` | 启动 Gazebo 仿真环境 | `ros2 launch robot_description gazebo_sim_launch.py` |
 
 **`gazebo_sim_launch.py` 会自动：**
 - ✔️ 加载机器人模型到 Gazebo
@@ -151,7 +151,7 @@ bool result      # 播报是否成功
 
 ---
 
-### 🗺️ 4. fishbot_navigation2
+### 🗺️ 4. robot_navigation2
 
 > Nav2 导航配置包
 
@@ -164,12 +164,12 @@ bool result      # 播报是否成功
 
 **启动命令：**
 ```bash
-ros2 launch fishbot_navigation2 navigation2.launch.py
+ros2 launch robot_navigation2 navigation2.launch.py
 ```
 
 ---
 
-### 🎯 5. fishbot_application
+### 🎯 5. robot_application
 
 > 机器人应用场景包
 
@@ -332,7 +332,7 @@ graph LR
 打开**终端 1**，启动 Gazebo 仿真：
 
 ```bash
-ros2 launch fishbot_description gazebo_sim_launch.py
+ros2 launch robot_description gazebo_sim_launch.py
 ```
 
 > 💡 **提示：** 等待 Gazebo 完全加载后再进行下一步
@@ -344,7 +344,7 @@ ros2 launch fishbot_description gazebo_sim_launch.py
 打开**终端 2**，启动 Nav2 导航：
 
 ```bash
-ros2 launch fishbot_navigation2 navigation2.launch.py
+ros2 launch robot_navigation2 navigation2.launch.py
 ```
 
 > 💡 **提示：** 确认地图和 RViz2 正常显示
@@ -356,7 +356,7 @@ ros2 launch fishbot_navigation2 navigation2.launch.py
 打开**终端 3**，启动巡逻节点：
 
 ```bash
-ros2 launch autopartol_robot partol_launch.py
+ros2 launch autopatrol_robot partol_launch.py
 ```
 
 > 🎉 **完成！** 机器人将开始自动巡逻
@@ -367,7 +367,7 @@ ros2 launch autopartol_robot partol_launch.py
 
 ### ⚙️ 配置巡逻点
 
-编辑 `autopartol_robot/config/partol_config.yaml` 文件：
+编辑 `autopatrol_robot/config/partol_config.yaml` 文件：
 
 ```yaml
 partol_node:
@@ -526,7 +526,7 @@ def speech_text(self, text):
 
 ## 📄 许可证
 
-- **autopartol_robot**: Apache-2.0
+- **autopatrol_robot**: Apache-2.0
 - 其他功能包请参考各自的 LICENSE 文件
 
 ---
@@ -561,5 +561,6 @@ def speech_text(self, text):
 *Made with ❤️ for ROS 2 Community*
 
 </div>
+# ros2_patrol_robot
 # ros2_patrol_robot
 # ros2_patrol_robot
